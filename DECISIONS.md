@@ -72,6 +72,13 @@ These refine Section 3 of the project brief.
 - **Guards on ETH-sending functions.** Only `withdrawRefund` and `withdrawProceeds` send ETH, so only they use `nonReentrant`.
 - **One event per claimed forfeit.** The public log shows exactly whose deposit was claimed.
 
+## Testing and measurement
+
+- **Test helpers live outside `test/`.** Hardhat treats every file in `test/` as a test, so `test-support/helpers.ts` is kept separately and is not counted.
+- **The malicious test contract is compiled but never deployed by the project scripts.** `ReentrancyAttacker.sol` is used only by tests.
+- **Winner recomputation is shared.** `shared/winner.ts` is used by the tests and will be used by the frontend's "Verify winner" button, so both check the same rule.
+- **Gas figures come from a script.** `npm run gas` writes `docs/results/gas.md` from receipts, so the numbers are not copied by hand. `npm run test:gas-stats` writes `docs/results/gas-stats.json` across the whole test suite.
+
 ## Tooling decisions
 
 - **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.

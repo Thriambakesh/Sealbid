@@ -1,0 +1,216 @@
+{
+  "contracts": {
+    "contracts/SealBidAuctionHouse.sol:SealBidAuctionHouse": {
+      "sourceName": "contracts/SealBidAuctionHouse.sol",
+      "contractName": "SealBidAuctionHouse",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1628277,
+        "max": 1628277,
+        "avg": 1628277,
+        "median": 1628277,
+        "count": 121,
+        "runtimeSize": 7179
+      },
+      "functions": {
+        "auctionCount": {
+          "min": 23380,
+          "max": 23380,
+          "avg": 23380,
+          "median": 23380,
+          "count": 100
+        },
+        "claimForfeits": {
+          "min": 45585,
+          "max": 305586,
+          "avg": 99630,
+          "median": 78465,
+          "count": 8
+        },
+        "commitBid": {
+          "min": 31944,
+          "max": 51161,
+          "avg": 50971,
+          "median": 51161,
+          "count": 203
+        },
+        "computeCommitment": {
+          "min": 24030,
+          "max": 24960,
+          "avg": 24235,
+          "median": 24180,
+          "count": 12
+        },
+        "createAuction": {
+          "min": 163014,
+          "max": 366215,
+          "avg": 182406,
+          "median": 182986,
+          "count": 102
+        },
+        "declareDefault": {
+          "min": 40829,
+          "max": 57929,
+          "avg": 53654,
+          "median": 57929,
+          "count": 4
+        },
+        "finalize": {
+          "min": 38398,
+          "max": 38408,
+          "avg": 38407,
+          "median": 38408,
+          "count": 43
+        },
+        "getAuction": {
+          "min": 38604,
+          "max": 55780,
+          "avg": 40322,
+          "median": 38604,
+          "count": 10
+        },
+        "getBidderStatus": {
+          "min": 31153,
+          "max": 31165,
+          "avg": 31163,
+          "median": 31165,
+          "count": 19
+        },
+        "getHighestBid": {
+          "min": 28101,
+          "max": 28101,
+          "avg": 28101,
+          "median": 28101,
+          "count": 13
+        },
+        "getPaymentDeadline": {
+          "min": 23957,
+          "max": 26235,
+          "avg": 26162,
+          "median": 26235,
+          "count": 31
+        },
+        "getPhase": {
+          "min": 24106,
+          "max": 26508,
+          "avg": 25138,
+          "median": 24212,
+          "count": 14
+        },
+        "payWinningBid": {
+          "min": 43047,
+          "max": 60147,
+          "avg": 59007,
+          "median": 60147,
+          "count": 15
+        },
+        "proceeds": {
+          "min": 23993,
+          "max": 23993,
+          "avg": 23993,
+          "median": 23993,
+          "count": 15
+        },
+        "revealBid": {
+          "min": 78724,
+          "max": 106196,
+          "avg": 95652,
+          "median": 106172,
+          "count": 109
+        },
+        "withdrawProceeds": {
+          "min": 32571,
+          "max": 32571,
+          "avg": 32571,
+          "median": 32571,
+          "count": 3
+        },
+        "withdrawRefund": {
+          "min": 44953,
+          "max": 44953,
+          "avg": 44953,
+          "median": 44953,
+          "count": 8
+        }
+      }
+    },
+    "contracts/test/ReentrancyAttacker.sol:ReentrancyAttacker": {
+      "sourceName": "contracts/test/ReentrancyAttacker.sol",
+      "contractName": "ReentrancyAttacker",
+      "proxyChain": [],
+      "deployment": {
+        "min": 643761,
+        "max": 643761,
+        "avg": 643761,
+        "median": 643761,
+        "count": 4,
+        "runtimeSize": 2729
+      },
+      "functions": {
+        "attempts": {
+          "min": 23458,
+          "max": 23458,
+          "avg": 23458,
+          "median": 23458,
+          "count": 1
+        },
+        "commitBid": {
+          "min": 61025,
+          "max": 61025,
+          "avg": 61025,
+          "median": 61025,
+          "count": 2
+        },
+        "createAuction": {
+          "min": 185808,
+          "max": 185808,
+          "avg": 185808,
+          "median": 185808,
+          "count": 2
+        },
+        "lastAttemptSucceeded": {
+          "min": 23440,
+          "max": 23440,
+          "avg": 23440,
+          "median": 23440,
+          "count": 2
+        },
+        "lastError": {
+          "min": 24186,
+          "max": 24186,
+          "avg": 24186,
+          "median": 24186,
+          "count": 2
+        },
+        "revealBid": {
+          "min": 109454,
+          "max": 109454,
+          "avg": 109454,
+          "median": 109454,
+          "count": 2
+        },
+        "setMode": {
+          "min": 24160,
+          "max": 65972,
+          "avg": 57610,
+          "median": 65972,
+          "count": 5
+        },
+        "withdrawProceeds": {
+          "min": 85948,
+          "max": 85948,
+          "avg": 85948,
+          "median": 85948,
+          "count": 1
+        },
+        "withdrawRefund": {
+          "min": 50317,
+          "max": 100629,
+          "avg": 75473,
+          "median": 75473,
+          "count": 2
+        }
+      }
+    }
+  }
+}

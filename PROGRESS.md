@@ -68,3 +68,39 @@ Results of the run for this step: a clean forced compile with solc 0.8.38 printe
 **New concepts**
 
 A *commitment* is a hash that fixes a bid without showing it, and the random *salt* stops anyone from guessing the bid by hashing likely amounts. A *custom error* is a named reason for a revert, which is cheaper than a text message and lets tests check the exact failure. An *event* is a log entry stored with the transaction, which apps can read but contracts cannot. *Checks-effects-interactions* means checking the rules, updating storage and only then sending ETH, so a malicious receiver cannot act on old state. A *pull payment* means each person withdraws their own money, so one rejecting address cannot block anybody else.
+
+## Step 3: Tests, security and gas (complete)
+
+**What was done**
+
+- Added unit tests for every function's success path and every custom error, including the exact boundaries T1, T1+1, T2 and T2+1.
+- Added the 14 named attack tests, plus a second reentrancy test for `withdrawProceeds`.
+- Added tests for each security property and each collusion-resistance guarantee.
+- Added `shared/winner.ts`, which recomputes the winner from public events.
+- Added `scripts/measure-gas.ts`, which generates `docs/results/gas.md` from transaction receipts.
+- Wrote `docs/SECURITY.md`.
+
+**How to verify**
+
+```powershell
+npm run test:contracts
+```
+
+```powershell
+npm run test:gas-stats
+```
+
+```powershell
+npm run gas
+```
+
+Results of the run for this step: 121 contract tests passed, the forced compile printed no warnings, and two runs of `npm run gas` produced identical reports. The first commit used 51,161 gas against the paper's 110,928. The reveal used between 78,736 and 106,184 gas depending on the case, against the paper's 83,119.
+
+**Open issues**
+
+- The gas comparison is not like-for-like, because the paper's contract was not rerun here.
+- The most expensive reveal case costs more than the paper's reveal, because it writes the running highest bid for the first time.
+
+**New concepts**
+
+A *unit test* checks one rule, while an *attack test* plays the part of someone trying to break the rules. A *boundary test* checks the exact second a rule changes, because off-by-one mistakes hide there. *Reentrancy* means a contract receiving ETH calls back into the sender before the first call has finished, and a *reentrancy guard* blocks that second entry. *Gas* measures the computation and storage a transaction uses, and writing a storage slot for the first time costs far more than changing an existing value. A *transaction receipt* is the network's record of a finished transaction, including the gas it actually used.
