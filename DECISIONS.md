@@ -64,6 +64,14 @@ These refine Section 3 of the project brief.
 - **Seller incentive is documented, not changed.** Forfeited and defaulted deposits go to the seller, so a seller bidding through a second address can recover those deposits. The seller can use this to influence or effectively cancel an auction at little more than gas cost. The collusion-resistance claim must not say otherwise.
 - **Additional limitations to document.** The contract cannot confirm item delivery. Bidders can generate low addresses to improve their chances in ties. A bidder can see earlier reveals and choose not to reveal, at the cost of the deposit.
 
+## Contract structure
+
+- **Auction IDs start at 1.** A stored seller of `address(0)` means that the auction does not exist.
+- **No separate winner field.** After the reveal deadline the highest bidder cannot change, so `highestBidder` and `highestBid` become the winner and winning bid at finalize. This avoids storing the same value twice.
+- **Stored status and derived phase.** `Status` stores results that need a transaction. `getPhase` combines it with the current time, so Commit, Reveal, AwaitingFinalize and PaymentOverdue need no transaction.
+- **Guards on ETH-sending functions.** Only `withdrawRefund` and `withdrawProceeds` send ETH, so only they use `nonReentrant`.
+- **One event per claimed forfeit.** The public log shows exactly whose deposit was claimed.
+
 ## Tooling decisions
 
 - **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.

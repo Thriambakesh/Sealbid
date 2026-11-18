@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["hardhat.config.ts", "test", "scripts", "../shared"]
+  "include": ["hardhat.config.ts", "test", "scripts", "artifacts", "../shared"]
 }

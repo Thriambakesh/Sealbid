@@ -4,7 +4,7 @@ SealBid is a sealed-bid auction on Ethereum in which a smart contract replaces t
 
 It is a semester project for CSD436 (Blockchain Technology) at Shiv Nadar University, built by Thriambakesh S P and E Jaidev.
 
-**Status:** project setup only. The contract, frontend and engine are built in later steps. See [PROGRESS.md](PROGRESS.md).
+**Status:** the auction contract and shared commitment helper are written. The full test suite, frontend and engine are built in later steps. See [PROGRESS.md](PROGRESS.md).
 
 ## Requirements
 

@@ -4,7 +4,7 @@ import { network } from "hardhat";
 
 // Step 1 smoke test: the toolchain can compile, deploy and read a contract.
 describe("project setup", () => {
-  it("deploys the placeholder contract on the simulated network", async () => {
+  it("deploys the contract on the simulated network", async () => {
     const { viem } = await network.create();
     const auctionHouse = await viem.deployContract("SealBidAuctionHouse");
 

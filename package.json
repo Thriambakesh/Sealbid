@@ -2,6 +2,7 @@
   "name": "sealbid",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "description": "Sealed-bid auction on Ethereum with a concurrent execution engine",
   "workspaces": [
     "contracts",
