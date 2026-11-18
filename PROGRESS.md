@@ -104,3 +104,39 @@ Results of the run for this step: 121 contract tests passed, the forced compile 
 **New concepts**
 
 A *unit test* checks one rule, while an *attack test* plays the part of someone trying to break the rules. A *boundary test* checks the exact second a rule changes, because off-by-one mistakes hide there. *Reentrancy* means a contract receiving ETH calls back into the sender before the first call has finished, and a *reentrancy guard* blocks that second entry. *Gas* measures the computation and storage a transaction uses, and writing a storage slot for the first time costs far more than changing an existing value. A *transaction receipt* is the network's record of a finished transaction, including the gas it actually used.
+
+## Step 4: Local deployment and frontend (awaiting the MetaMask run)
+
+**What was done**
+
+- Added `deploy.ts`, `seed.ts` and `export-abi.ts`, plus a local node that mines a block every 2 seconds.
+- Built the auction list, create auction and auction pages with wagmi and viem.
+- Added salt generation, reveal key storage and download, reveal key file loading, the event log and the "Verify winner" button.
+- Added readable errors, transaction states and ETH formatting.
+- Added tests that keep the shared ABI, error messages, phase logic and reveal keys correct.
+- Wrote `docs/DEMO.md`.
+
+**How to verify**
+
+Follow `docs/DEMO.md`. The automated checks are:
+
+```powershell
+npm run test:contracts
+```
+
+```powershell
+npm run build:frontend
+```
+
+Results of the run for this step: 128 contract tests passed, the frontend built, the forced compile printed no warnings, and `npm run gas` reproduced the same report.
+
+A browser test on the local node used a temporary stand-in wallet injected into the page, with the node's test accounts. It covered creating an auction, three commits, replacing a bid, cancelling in the wallet, reveals from browser storage and from a file, rejecting a wrong reveal key, finalizing, "Verify winner", paying, a refund, claiming a forfeit, withdrawing proceeds and declaring a default. The contract balance was 0 after the first complete auction.
+
+**Open issues**
+
+- The Step 4 completion check is not met yet: the full auction still has to be run with the real MetaMask extension by following `docs/DEMO.md`.
+- Vite warns that the JavaScript bundle is larger than 500 kB. This does not stop the build, and it does not matter for this demo.
+
+**New concepts**
+
+An *ABI* describes a contract's functions and events so an app can encode calls and decode results. A *wallet* such as MetaMask holds private keys and signs transactions, while the *RPC node* answers questions about the chain and broadcasts transactions. *wagmi* gives React hooks for wallets and contract reads, and *viem* is the lower-level library that encodes data and talks to nodes. A *reveal key* is the bid and salt saved after committing, and losing it means the bid cannot be revealed. A *simulation* runs a transaction without saving its result, so the app can show a clear error before asking the wallet to sign.

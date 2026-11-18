@@ -23,7 +23,18 @@ export default defineConfig({
     },
   },
   networks: {
-    // The node started with `npx hardhat node`
+    // Used by `npm run local:node`. Mining a block every 2 seconds keeps the
+    // chain's clock moving, so deadlines pass even when nobody sends a transaction.
+    demo: {
+      type: "edr-simulated",
+      chainType: "l1",
+      chainId: 31337,
+      mining: {
+        auto: true,
+        interval: 2000,
+      },
+    },
+    // Scripts use this to talk to the running local node
     localhost: {
       type: "http",
       chainType: "l1",

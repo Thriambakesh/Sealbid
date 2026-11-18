@@ -12,6 +12,12 @@ artifacts/
 cache/
 coverage/
 
+# A local deployment disappears when the node stops
+contracts/deployments/localhost.json
+
+# Local app settings
+.claude/
+
 # Python
 __pycache__/
 .pytest_cache/

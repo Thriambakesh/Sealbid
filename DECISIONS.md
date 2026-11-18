@@ -79,6 +79,16 @@ These refine Section 3 of the project brief.
 - **Winner recomputation is shared.** `shared/winner.ts` is used by the tests and will be used by the frontend's "Verify winner" button, so both check the same rule.
 - **Gas figures come from a script.** `npm run gas` writes `docs/results/gas.md` from receipts, so the numbers are not copied by hand. `npm run test:gas-stats` writes `docs/results/gas-stats.json` across the whole test suite.
 
+## Frontend
+
+- **Local blocks every 2 seconds.** Hardhat normally mines only when a transaction arrives, so the chain's clock would stop between actions. The `demo` network keeps time moving.
+- **Phases follow the browser clock.** `shared/phase.ts` follows the contract's `getPhase`, and tests compare the two. The page can then change phase the moment a deadline passes.
+- **Transactions are checked first.** The app simulates each call against the next block, which gives a readable contract error before MetaMask opens.
+- **Reveal keys are stored per commitment.** A replacement that fails cannot overwrite the key for the bid still on-chain. The key is saved and downloaded before the commit is sent.
+- **A committed ABI file.** `shared/abi.ts` lets a fresh clone build the frontend without compiling contracts, and a test checks that it matches the compiled contract.
+- **Local deployment files are ignored by git.** `localhost.json` only applies to a running node. Sepolia's deployment file will be committed.
+- **Visual design.** The crosshatch comes from security-envelope linings and marks sealed bids. System fonts keep the demo working offline with no extra dependency.
+
 ## Tooling decisions
 
 - **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.

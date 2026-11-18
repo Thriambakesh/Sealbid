@@ -4,7 +4,7 @@ SealBid is a sealed-bid auction on Ethereum in which a smart contract replaces t
 
 It is a semester project for CSD436 (Blockchain Technology) at Shiv Nadar University, built by Thriambakesh S P and E Jaidev.
 
-**Status:** the auction contract, its tests, the security notes and the gas report are complete. The frontend and engine are built in later steps. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
+**Status:** the auction contract, its tests, the security notes, the gas report and the local web app are built. The Sepolia deployment and engine are later steps. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
 
 ## Requirements
 
@@ -45,6 +45,28 @@ npm run build:frontend
 ```powershell
 cd engine; .venv\Scripts\python -m pytest; cd ..
 ```
+
+## Run the web app locally
+
+Start the local node and leave it running:
+
+```powershell
+npm run local:node
+```
+
+In a second window, deploy the contract and create sample auctions:
+
+```powershell
+npm run local:deploy
+```
+
+Then start the app and open <http://localhost:5173>:
+
+```powershell
+npm run dev:frontend
+```
+
+[docs/DEMO.md](docs/DEMO.md) gives click-by-click steps, including MetaMask setup.
 
 ## Measure gas
 
