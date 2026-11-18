@@ -1,0 +1,76 @@
+# Decisions
+
+This file records design decisions, the reasons for them, and the exact tool versions.
+
+## Tool versions
+
+Runtime versions on the development machine:
+
+| Tool | Version |
+|---|---|
+| Node.js | 22.16.0 |
+| npm | 11.4.2 |
+| Python | 3.12.10 |
+| Git | 2.50.0 |
+
+Pinned project dependencies:
+
+| Area | Package | Version |
+|---|---|---|
+| Solidity | solc | 0.8.38, optimizer on with 200 runs, EVM target `osaka` |
+| Contracts | hardhat | 3.22.0 |
+| Contracts | @nomicfoundation/hardhat-toolbox-viem | 5.0.7 |
+| Contracts | @nomicfoundation/hardhat-viem | 3.1.0 |
+| Contracts | @nomicfoundation/hardhat-viem-assertions | 3.1.5 |
+| Contracts | @nomicfoundation/hardhat-network-helpers | 3.0.12 |
+| Contracts | @nomicfoundation/hardhat-node-test-runner | 3.1.2 |
+| Contracts | @nomicfoundation/hardhat-ignition | 3.1.10 |
+| Contracts | @nomicfoundation/hardhat-ignition-viem | 3.1.6 |
+| Contracts | @nomicfoundation/ignition-core | 3.1.11 |
+| Contracts | @nomicfoundation/hardhat-keystore | 3.1.2 |
+| Contracts | @nomicfoundation/hardhat-verify | 3.1.5 |
+| Contracts | @openzeppelin/contracts | 5.6.1 |
+| Contracts | @types/node | 22.20.5 |
+| Shared | typescript | 6.0.3 |
+| Shared | viem | 2.58.0 |
+| Frontend | react, react-dom | 19.3.1 |
+| Frontend | @types/react, @types/react-dom | 19.3.0 |
+| Frontend | vite | 8.3.8 |
+| Frontend | @vitejs/plugin-react | 6.3.0 |
+| Frontend | wagmi | 3.7.11 |
+| Frontend | @tanstack/react-query | 5.108.0 |
+| Engine | pytest | 9.2.0 |
+| Engine | matplotlib | 3.11.2 |
+
+## Protocol decisions approved by the team
+
+These refine Section 3 of the project brief.
+
+1. **Minimum winning bid.** A revealed bid can win only if it is at least `max(reservePrice, deposit)`. Otherwise `winningBid - deposit` could underflow and the winner could never pay. A lower bid is still a valid reveal and its deposit is refunded. The reserve price can still be 0.
+2. **Forfeit batch limit.** `claimForfeits` accepts at most 100 addresses per call, so it has no unbounded loop. The seller can call it again for more.
+3. **Zero commitment rejected.** `bytes32(0)` is not accepted as a commitment, so it can safely mean "no commitment".
+4. **Payment window.** `paymentWindow` must be greater than 0. Times are stored as `uint64`, so adding the window to the finalize time cannot overflow in `uint256` arithmetic.
+5. **Description limit.** `description` is at most 256 bytes.
+6. **Payment boundary.** The winner can pay while `now <= finalizedAt + paymentWindow`. Default can be declared only after that moment.
+7. **Pull payments for the seller.** Forfeited deposits, defaulted deposits and winning payments are credited to the seller's proceeds and withdrawn with `withdrawProceeds`.
+8. **Skipped forfeits.** `claimForfeits` skips addresses that never committed, revealed, or were already claimed.
+9. **Explicit no-winner result.** An auction with no eligible bid ends as `NoWinner`. Paying or declaring default then reverts.
+10. **Integrity wording.** A bidder may replace a commitment until T1. After T1, the committed bid cannot change.
+
+## Design reasoning
+
+- **Lower address wins ties.** The result does not depend on transaction order. With "earliest reveal wins", a miner could decide a tie by ordering transactions.
+- **`sha256` for commitments.** It matches the base paper. `keccak256` would cost less gas.
+- **Seller incentive is documented, not changed.** Forfeited and defaulted deposits go to the seller, so a seller bidding through a second address can recover those deposits. The seller can use this to influence or effectively cancel an auction at little more than gas cost. The collusion-resistance claim must not say otherwise.
+- **Additional limitations to document.** The contract cannot confirm item delivery. Bidders can generate low addresses to improve their chances in ties. A bidder can see earlier reveals and choose not to reveal, at the cost of the deposit.
+
+## Tooling decisions
+
+- **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.
+- **TypeScript 6.0.3.** Hardhat 3.22.0 is itself developed against TypeScript 6.0, and wagmi requires at least 5.9.3.
+- **Built-in gas statistics.** `hardhat-gas-reporter` 2.3.0 supports only Hardhat 2. Step 3 will use `hardhat test --gas-stats`, plus transaction receipts for specific cases such as first commit versus overwrite.
+- **npm workspaces.** `contracts/` and `frontend/` share one `node_modules`, so `shared/commitment.ts` can import the same viem from both.
+- **No router library.** The frontend has only three pages, so a small hash-based switch is enough.
+- **`.env` loading without a library.** `hardhat.config.ts` uses Node's built-in `process.loadEnvFile`.
+- **Pinned EVM target.** `osaka` is the default target of solc 0.8.38. Pinning it keeps gas figures reproducible. Sepolia compatibility will be confirmed at deployment in Step 5.
+- **Simulated work calibration.** One SHA-256 of 64 KB took a median of 0.0299 ms on the development machine, over 2,000 runs, not about 1 ms. Step 6 will repeat the hash to reach about 1 ms per transaction and will record the calibration.

@@ -1,0 +1,19 @@
+{
+  "name": "sealbid",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sealed-bid auction on Ethereum with a concurrent execution engine",
+  "workspaces": [
+    "contracts",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "compile": "npm run compile --workspace contracts",
+    "test:contracts": "npm test --workspace contracts",
+    "build:frontend": "npm run build --workspace frontend",
+    "dev:frontend": "npm run dev --workspace frontend"
+  }
+}
