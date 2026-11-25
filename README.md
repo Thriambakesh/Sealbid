@@ -4,7 +4,7 @@ SealBid is a sealed-bid auction on Ethereum in which a smart contract replaces t
 
 It is a semester project for CSD436 (Blockchain Technology) at Shiv Nadar University, built by Thriambakesh S P and E Jaidev.
 
-**Status:** the auction contract, its tests, the security notes, the gas report and the web app are complete, and the contract is deployed on Sepolia. The concurrency engine is the next step. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
+**Status:** the auction contract, its tests, the security notes, the gas report and the web app are complete, the contract is deployed on Sepolia, and the concurrency engine and its benchmarks are complete. The final documentation is the next step. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
 
 ## Requirements
 
@@ -79,6 +79,28 @@ npm run deploy:sepolia --workspace contracts
 ```
 
 `npm run sepolia-report` rebuilds [docs/results/sepolia.md](docs/results/sepolia.md) from the transactions on Sepolia.
+
+## Run the concurrency engine
+
+The engine executes blocks of auction transactions serially and with optimistic concurrency control, then compares them. Run its tests:
+
+```powershell
+cd engine; .venv\Scripts\python -m pytest; cd ..
+```
+
+Run experiments A to C, which takes a few minutes and writes CSVs and plots to `docs/results/engine/`:
+
+```powershell
+cd engine; .venv\Scripts\python bench.py; cd ..
+```
+
+Explain where aborts come from:
+
+```powershell
+cd engine; .venv\Scripts\python analyze_conflicts.py; cd ..
+```
+
+The findings are in [docs/results/RESULTS.md](docs/results/RESULTS.md).
 
 ## Measure gas
 

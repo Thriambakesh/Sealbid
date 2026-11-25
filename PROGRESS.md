@@ -169,3 +169,36 @@ Results of the run for this step: all 10 Sepolia transactions succeeded. Before 
 **New concepts**
 
 A *testnet* such as Sepolia works like Ethereum but uses free test ETH, so a deployment can be tested in public without real money. An *RPC provider* such as Alchemy runs Ethereum nodes and answers the app's questions, and each plan has limits. *Etherscan* is a public website for looking up any transaction or contract by its address. A *network upgrade* can change how much gas an operation costs, so the same contract can use different gas on different networks.
+
+## Step 6: Concurrency engine (complete)
+
+**What was done**
+
+- `state.py`: a key-value store with a version per key, plus `TxView`, which records each read's version and buffers writes.
+- `contract.py`: a Python copy of every contract rule and revert, which produces the same commitment hashes as the Solidity contract.
+- `workload.py`: seeded blocks with a chosen transaction count and conflict share.
+- `serial.py` and `occ.py`: the sequential baseline and the optimistic executor with one global commit lock.
+- `bench.py`: experiments A to C, with CSVs, plots and machine details in `docs/results/engine/`.
+- `analyze_conflicts.py`: counts where aborts happen.
+- `docs/results/RESULTS.md`: the findings.
+
+**How to verify**
+
+```powershell
+cd engine; .venv\Scripts\python -m pytest; cd ..
+```
+
+```powershell
+cd engine; .venv\Scripts\python bench.py; cd ..
+```
+
+Results of the run for this step: 27 engine tests passed. They include the correctness test, which checks 12 seeds at 1, 2, 4, 8 and 16 threads, and a check that conflicts really occurred. The full benchmark replayed every OCC run serially in commit order, and all matched. With 8 threads, speedup was 2.60 to 4.18 depending on block size, and it fell only from 3.69 to 3.48 as the hot-auction share rose from 10% to 90%.
+
+**Open issues**
+
+- Serial throughput varied between runs on this laptop, by up to about 25%. Speedups are reported per block, which reduces the effect.
+- The first version ran all simulated work before the contract logic, and conflicts almost never happened. The work is now split before and after, as recorded in `DECISIONS.md`.
+
+**New concepts**
+
+A *read set* is the list of storage keys a transaction read, with the version of each, and a *write set* is the list of values it wants to store. *Optimistic concurrency control* runs transactions in parallel as if they will not clash, then checks the read set at commit time and reruns the transaction if anything it read has changed. An *abort* is one of those reruns. *Speedup* is how many times faster the parallel run is than the serial run for the same block. *Amdahl's law* estimates the best possible speedup when part of the work must run serially. Python's *GIL* lets only one thread run Python code at a time, but the hashing here releases it, so threads can really hash in parallel.

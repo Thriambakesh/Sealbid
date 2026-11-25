@@ -1,0 +1,3 @@
+experiment,n_tx,threads,conflict_target,conflict_actual_mean,runs,serial_tps_mean,serial_tps_std,occ_tps_mean,occ_tps_std,speedup_mean,speedup_std,aborts_mean,aborts_std,abort_rate_mean
+pilot,298,8,0.25,0.245,3,805.263,9.79375,3892.7,172.225,4.83312,0.167721,11,3.60555,0.0369128
+pilot,298,16,0.25,0.245,3,766.397,78.1499,2848.73,603.77,3.69329,0.452756,25.6667,12.897,0.0861298

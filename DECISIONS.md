@@ -96,6 +96,18 @@ These refine Section 3 of the project brief.
 - **The RPC URL is visible in the browser.** `VITE_SEPOLIA_RPC_URL` is built into the local app. That is acceptable for a free key used in a local demo, but a publicly hosted app would need a restricted key.
 - **Separate gas measurements.** Sepolia used more gas than the local `osaka` simulation, so `gas.md` (local) and `sepolia.md` (Sepolia) are reported separately rather than mixed.
 
+## Concurrency engine
+
+- **Storage keys mirror the contract.** Examples are `("auction", id, "highest_bid")` and `("bid", id, bidder, "revealed")`. Each key's value and version are stored together in one tuple, so a reader never sees them out of step.
+- **ETH balances are not part of the modelled state.** Every payable call would otherwise touch the contract's balance, turning one key into a conflict for every deposit and payment. Storage is what OptSmart-style executors track, so the engine records ETH amounts only as each transaction's value and return.
+- **The workload's auctions exist before the block starts.** Creating them inside the block would make the shared auction counter a conflict for every creation, which the experiments are not about.
+- **Four phases.** The brief lists commits, reveals, then finalizes and refunds. Refunds need the auction to be finalized first, so finalize and settlement (payments and refunds) are separate phases. Transactions within a phase run in parallel.
+- **The auction count is derived.** An auction with k bidders adds 3k + 1 transactions. The engine fixes the transaction count and conflict share, then derives how many other auctions are needed, with 4 bidders each. The actual conflict share and transaction count of every block are recorded in the CSVs, and can differ from the request by up to 3 transactions.
+- **Simulated work is split around the contract logic.** A transaction does half its hashing before the contract logic and half after it. Real execution reads storage throughout a transaction, which leaves a gap between reading and committing. With all the work done first, conflicts almost never happened, because the read-to-commit gap was a few microseconds.
+- **Calibrated work.** One 64 KB SHA-256 takes about 0.03 ms on the development machine, so the benchmark measures this at start-up and repeats the hash to reach about 1 ms per transaction, 1.5 times that for reveals.
+- **A safe retry for unexpected errors.** If a transaction raises a Python error while its reads are out of date, OCC treats it as a conflict and retries. If its reads are still current, the error is a real bug and is raised.
+- **Every benchmark run is checked.** `bench.py` replays each OCC run serially in its commit order and stops if the state or results differ.
+
 ## Tooling decisions
 
 - **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.
