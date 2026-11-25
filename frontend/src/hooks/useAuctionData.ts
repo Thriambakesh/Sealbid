@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Address, GetContractEventsReturnType } from "viem";
 import { usePublicClient, useReadContract, useReadContracts } from "wagmi";
+import { fetchInBlockRanges } from "../../../shared/logs";
 import type { AuctionDetails } from "../components/AuctionActions";
 import { abi, useDeployment } from "../lib/contract";
 
@@ -78,6 +79,9 @@ export function useProceeds(seller?: Address) {
   });
 }
 
+// Events already fetched for each contract, so a refresh only asks for new blocks.
+const eventCache = new Map<string, { nextBlock: bigint; events: ContractEvent[] }>();
+
 export function useAuctionEvents(auctionId: bigint) {
   const { chainId, deployment } = useDeployment();
   const publicClient = usePublicClient({ chainId });
@@ -87,13 +91,20 @@ export function useAuctionEvents(auctionId: bigint) {
     enabled: Boolean(deployment && publicClient),
     refetchInterval: REFRESH_MS,
     queryFn: async (): Promise<ContractEvent[]> => {
-      const events = await publicClient!.getContractEvents({
-        address: deployment!.address,
-        abi,
-        fromBlock: BigInt(deployment!.deploymentBlock),
-        toBlock: "latest",
-        strict: true,
-      });
+      const address = deployment!.address;
+      const cacheKey = `${chainId}:${address}`;
+      const cached = eventCache.get(cacheKey) ?? { nextBlock: BigInt(deployment!.deploymentBlock), events: [] };
+      const latest = await publicClient!.getBlockNumber();
+
+      const fresh = await fetchInBlockRanges(cached.nextBlock, latest, (fromBlock, toBlock) =>
+        publicClient!.getContractEvents({ address, abi, fromBlock, toBlock, strict: true }),
+      );
+
+      // Two refreshes can overlap, so drop any event already stored.
+      const seen = new Set(cached.events.map((event) => `${event.transactionHash}-${event.logIndex}`));
+      const events = [...cached.events, ...fresh.filter((event) => !seen.has(`${event.transactionHash}-${event.logIndex}`))];
+      eventCache.set(cacheKey, { nextBlock: latest + 1n, events });
+
       return events.filter((event) => "auctionId" in event.args && event.args.auctionId === auctionId);
     },
   });

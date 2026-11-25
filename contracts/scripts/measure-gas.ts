@@ -119,6 +119,8 @@ The fairest headline comparison is the first commit against the paper's commit, 
 
 This is not a like-for-like benchmark. The paper's contract was not rerun here, so differences in compiler settings, storage layout and auction rules may explain part of each gap. SealBid's reveal pays to maintain the running highest bid, which is why \`finalize\` needs no loop.
 
+The same functions used more gas on Sepolia, especially those that store new data. See \`sepolia.md\` for those figures.
+
 ## Every function
 
 | Function | Scenario | Gas used |

@@ -27,10 +27,17 @@ function describeEvent(event: ContractEvent): string {
   }
 }
 
-export function EventLog({ events, isError }: { events: readonly ContractEvent[]; isError: boolean }) {
+type Props = {
+  events: readonly ContractEvent[];
+  isLoading: boolean;
+  isError: boolean;
+};
+
+export function EventLog({ events, isLoading, isError }: Props) {
   return (
     <section className="panel" aria-labelledby="events-title">
       <h2 id="events-title">Event log</h2>
+      {isLoading && <p role="status">Loading the event history…</p>}
       {isError && (
         <p className="notice notice-error" role="alert">
           The event log could not be loaded.

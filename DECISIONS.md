@@ -89,6 +89,13 @@ These refine Section 3 of the project brief.
 - **Local deployment files are ignored by git.** `localhost.json` only applies to a running node. Sepolia's deployment file will be committed.
 - **Visual design.** The crosshatch comes from security-envelope linings and marks sealed bids. System fonts keep the demo working offline with no extra dependency.
 
+## Sepolia
+
+- **Deployed address:** `0x9D18323f1b626E6AB6A9D9B21a10926a2A04ec74`, recorded in `contracts/deployments/sepolia.json`.
+- **Event history in small ranges.** The free Alchemy plan allows 10 blocks per log request. `shared/logs.ts` first tries one request for the whole range, then falls back to 10-block ranges, 4 at a time. The frontend and `sepolia-report.ts` both use it.
+- **The RPC URL is visible in the browser.** `VITE_SEPOLIA_RPC_URL` is built into the local app. That is acceptable for a free key used in a local demo, but a publicly hosted app would need a restricted key.
+- **Separate gas measurements.** Sepolia used more gas than the local `osaka` simulation, so `gas.md` (local) and `sepolia.md` (Sepolia) are reported separately rather than mixed.
+
 ## Tooling decisions
 
 - **Hardhat 3 with viem and Node's test runner.** This is Hardhat's recommended setup, and it lets the tests and the frontend use the same library.

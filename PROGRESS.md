@@ -141,3 +141,31 @@ A browser test on the local node used a temporary stand-in wallet injected into 
 **New concepts**
 
 An *ABI* describes a contract's functions and events so an app can encode calls and decode results. A *wallet* such as MetaMask holds private keys and signs transactions, while the *RPC node* answers questions about the chain and broadcasts transactions. *wagmi* gives React hooks for wallets and contract reads, and *viem* is the lower-level library that encodes data and talks to nodes. A *reveal key* is the bid and salt saved after committing, and losing it means the bid cannot be revealed. A *simulation* runs a transaction without saving its result, so the app can show a clear error before asking the wallet to sign.
+
+## Step 5: Sepolia deployment (complete)
+
+**What was done**
+
+- Deployed `SealBidAuctionHouse` to Sepolia at `0x9D18323f1b626E6AB6A9D9B21a10926a2A04ec74` and saved `contracts/deployments/sepolia.json`.
+- Ran one complete auction on Sepolia through the web app and MetaMask on 2026-11-25. The auction was created, two bids were committed and revealed, then it was finalized and verified, the winner paid, the loser was refunded and the seller withdrew.
+- Fixed the event log on Sepolia. The free Alchemy plan only allows 10 blocks per log request, so the app now fetches history in 10-block pieces and keeps what it has already fetched. "Verify winner" now stays disabled until the history has loaded.
+- Added `npm run sepolia-report`, which writes `docs/results/sepolia.md` from on-chain receipts.
+
+**How to verify**
+
+```powershell
+npm run sepolia-report
+```
+
+Every transaction in `docs/results/sepolia.md` links to Sepolia Etherscan. In the web app, choose **Sepolia**, open "Sepolia demo" and select **Verify winner**.
+
+Results of the run for this step: all 10 Sepolia transactions succeeded. Before the fix, "Verify winner" reported a mismatch because no events had loaded. After the fix, it reported a match with 2 reveals. Sepolia used more gas than the local network for every function. Steps that store new data used 2.7 to 7 times as much, and the other steps 1.1 to 1.2 times as much.
+
+**Open issues**
+
+- The reason Sepolia gas is higher has not been confirmed. `gas.md` and `sepolia.md` are reported as separate measurements.
+- With the free Alchemy plan, loading the event history takes one request per 10 blocks since deployment, so it gets slower as the contract ages. A paid RPC plan or an event indexer would remove this.
+
+**New concepts**
+
+A *testnet* such as Sepolia works like Ethereum but uses free test ETH, so a deployment can be tested in public without real money. An *RPC provider* such as Alchemy runs Ethereum nodes and answers the app's questions, and each plan has limits. *Etherscan* is a public website for looking up any transaction or contract by its address. A *network upgrade* can change how much gas an operation costs, so the same contract can use different gas on different networks.

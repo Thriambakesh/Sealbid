@@ -4,7 +4,7 @@ SealBid is a sealed-bid auction on Ethereum in which a smart contract replaces t
 
 It is a semester project for CSD436 (Blockchain Technology) at Shiv Nadar University, built by Thriambakesh S P and E Jaidev.
 
-**Status:** the auction contract, its tests, the security notes, the gas report and the local web app are built. The Sepolia deployment and engine are later steps. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
+**Status:** the auction contract, its tests, the security notes, the gas report and the web app are complete, and the contract is deployed on Sepolia. The concurrency engine is the next step. See [PROGRESS.md](PROGRESS.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/results/gas.md](docs/results/gas.md).
 
 ## Requirements
 
@@ -67,6 +67,18 @@ npm run dev:frontend
 ```
 
 [docs/DEMO.md](docs/DEMO.md) gives click-by-click steps, including MetaMask setup.
+
+## Sepolia
+
+SealBid is deployed on Sepolia at [`0x9D18323f1b626E6AB6A9D9B21a10926a2A04ec74`](https://sepolia.etherscan.io/address/0x9D18323f1b626E6AB6A9D9B21a10926a2A04ec74). To use it, copy `.env.example` to `.env`, set `VITE_SEPOLIA_RPC_URL`, start the app and choose **Sepolia** at the top.
+
+To deploy your own copy, also set `SEPOLIA_RPC_URL` and `SEPOLIA_PRIVATE_KEY` for a test-only wallet holding Sepolia ETH, then run:
+
+```powershell
+npm run deploy:sepolia --workspace contracts
+```
+
+`npm run sepolia-report` rebuilds [docs/results/sepolia.md](docs/results/sepolia.md) from the transactions on Sepolia.
 
 ## Measure gas
 

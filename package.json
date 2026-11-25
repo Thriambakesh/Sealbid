@@ -17,7 +17,8 @@
     "test:gas-stats": "npm run test:gas-stats --workspace contracts",
     "gas": "npm run gas --workspace contracts",
     "export-abi": "npm run export-abi --workspace contracts",
-    "local:node": "npm run node --workspace contracts",
+    "sepolia-report": "npm run sepolia-report --workspace contracts",
+    "local:node":"npm run node --workspace contracts",
     "local:deploy": "npm run deploy:local --workspace contracts && npm run seed:local --workspace contracts",
     "build:frontend": "npm run build --workspace frontend",
     "dev:frontend": "npm run dev --workspace frontend"

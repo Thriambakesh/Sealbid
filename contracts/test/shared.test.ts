@@ -4,6 +4,7 @@ import hre from "hardhat";
 import { getAddress } from "viem";
 import { sealBidAuctionHouseAbi } from "../../shared/abi.js";
 import { contractErrorMessages } from "../../shared/errors.js";
+import { fetchInBlockRanges } from "../../shared/logs.js";
 import { phaseAt } from "../../shared/phase.js";
 import { createRevealKey, parseRevealKey } from "../../shared/revealKey.js";
 import { ALICE_BID, deployFixture, saltFor } from "../test-support/helpers.js";
@@ -96,6 +97,32 @@ describe("shared frontend logic", () => {
     const f = await deployFixture();
     const edited = { ...sampleKey(f), bidAmountWei: "1" };
     assert.throws(() => parseRevealKey(JSON.stringify(edited)), /changed or damaged/);
+  });
+
+  it("log fetching splits a large range for a provider with a 10-block limit", async () => {
+    const requested: [bigint, bigint][] = [];
+    const limitedProvider = async (from: bigint, to: bigint) => {
+      if (to - from + 1n > 10n) throw new Error("block range too large");
+      requested.push([from, to]);
+      const blocks: bigint[] = [];
+      for (let block = from; block <= to; block++) blocks.push(block);
+      return blocks;
+    };
+
+    const blocks = await fetchInBlockRanges(100n, 194n, limitedProvider);
+    assert.deepEqual(blocks, Array.from({ length: 95 }, (_, index) => 100n + BigInt(index)));
+    assert.equal(requested.length, 10);
+    assert.deepEqual(await fetchInBlockRanges(5n, 4n, limitedProvider), []);
+  });
+
+  it("log fetching uses one request when the provider allows the whole range", async () => {
+    let calls = 0;
+    const blocks = await fetchInBlockRanges(1n, 500n, async (from, to) => {
+      calls++;
+      return [from, to];
+    });
+    assert.deepEqual(blocks, [1n, 500n]);
+    assert.equal(calls, 1);
   });
 
   it("a file that is not a reveal key is rejected", () => {

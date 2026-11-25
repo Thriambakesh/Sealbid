@@ -90,7 +90,7 @@ export function AuctionPage({ auctionId }: { auctionId: bigint }) {
             events={events}
           />
           <BidList events={events} highestBidder={auction.highestBidder} revealOver={revealOver} />
-          <EventLog events={events} isError={eventsQuery.isError} />
+          <EventLog events={events} isLoading={eventsQuery.isPending} isError={eventsQuery.isError} />
         </div>
 
         <aside className="auction-side" aria-label="Auction details">
@@ -139,7 +139,9 @@ export function AuctionPage({ auctionId }: { auctionId: bigint }) {
               )}
             </dl>
           </section>
-          {revealStarted && <VerifyWinner auction={auction} events={events} />}
+          {revealStarted && (
+            <VerifyWinner auction={auction} events={events} eventsLoaded={eventsQuery.isSuccess} />
+          )}
         </aside>
       </div>
     </article>

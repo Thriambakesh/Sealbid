@@ -10,7 +10,9 @@
     "gas": "hardhat run scripts/measure-gas.ts",
     "export-abi": "hardhat run scripts/export-abi.ts",
     "node": "hardhat node --network demo",
-    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "sepolia-report": "hardhat run scripts/sepolia-report.ts --network sepolia",
+    "deploy:local":"hardhat run scripts/deploy.ts --network localhost",
     "seed:local": "hardhat run scripts/seed.ts --network localhost"
   },
   "dependencies": {
