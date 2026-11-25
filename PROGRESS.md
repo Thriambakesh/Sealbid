@@ -105,7 +105,7 @@ Results of the run for this step: 121 contract tests passed, the forced compile 
 
 A *unit test* checks one rule, while an *attack test* plays the part of someone trying to break the rules. A *boundary test* checks the exact second a rule changes, because off-by-one mistakes hide there. *Reentrancy* means a contract receiving ETH calls back into the sender before the first call has finished, and a *reentrancy guard* blocks that second entry. *Gas* measures the computation and storage a transaction uses, and writing a storage slot for the first time costs far more than changing an existing value. A *transaction receipt* is the network's record of a finished transaction, including the gas it actually used.
 
-## Step 4: Local deployment and frontend (awaiting the MetaMask run)
+## Step 4: Local deployment and frontend (complete)
 
 **What was done**
 
@@ -134,7 +134,8 @@ A browser test on the local node used a temporary stand-in wallet injected into 
 
 **Open issues**
 
-- The Step 4 completion check is not met yet: the full auction still has to be run with the real MetaMask extension by following `docs/DEMO.md`.
+- The MetaMask run on 2026-11-25 covered the brief's scenario across two auctions rather than one. In "Demo clock", both bidders committed and neither revealed, so it ended with no winner and the seller claimed and withdrew both deposits. In "Demo clock 2", both bidders revealed, the winner paid, the loser was refunded and the seller withdrew. Every contract function ran through MetaMask in Brave, and the contract balance read 0 ETH afterwards. This is recorded as meeting the completion check. To show the exact scenario in a single auction, follow `docs/DEMO.md`.
+- A 3-minute reveal period was too short for a first run, so `docs/DEMO.md` now uses 5 minutes for reveal and payment.
 - Vite warns that the JavaScript bundle is larger than 500 kB. This does not stop the build, and it does not matter for this demo.
 
 **New concepts**

@@ -26,7 +26,7 @@ Then start the web app in the same window and leave it running:
 npm run dev:frontend
 ```
 
-Open <http://localhost:5173> in the browser that has MetaMask.
+Open <http://localhost:5173> in the browser that has MetaMask. In Brave, first open `brave://settings/wallet` and set **Default Ethereum wallet** to **Extensions (no fallback)**, so Brave's built-in wallet does not take over.
 
 ## 2. Set up MetaMask
 
@@ -52,8 +52,8 @@ Do this once. If you restart the node later, see "If something goes wrong".
    - Deposit: `0.1`
    - Reserve price: `0.5`
    - Bidding: `3`
-   - Reveal: `3`
-   - Winner's payment: `3`
+   - Reveal: `5`
+   - Winner's payment: `5`
 5. Select **Create auction** and confirm in MetaMask.
 
 The auction page opens and shows **Bidding open**. As the seller, you see that you cannot bid.
@@ -69,7 +69,7 @@ The **Bids** section shows two sealed bids. It shows no amounts.
 
 ## 5. Reveal one bid
 
-1. Wait for the page to show **Reveal open**.
+1. Watch the page and act as soon as it shows **Reveal open**. Any bid not revealed before the reveal period ends is forfeited.
 2. Switch to **Bidder A**.
 3. Select **Reveal bid** and confirm in MetaMask.
 
