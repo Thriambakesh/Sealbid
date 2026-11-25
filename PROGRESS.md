@@ -202,3 +202,34 @@ Results of the run for this step: 27 engine tests passed. They include the corre
 **New concepts**
 
 A *read set* is the list of storage keys a transaction read, with the version of each, and a *write set* is the list of values it wants to store. *Optimistic concurrency control* runs transactions in parallel as if they will not clash, then checks the read set at commit time and reruns the transaction if anything it read has changed. An *abort* is one of those reruns. *Speedup* is how many times faster the parallel run is than the serial run for the same block. *Amdahl's law* estimates the best possible speedup when part of the work must run serially. Python's *GIL* lets only one thread run Python code at a time, but the hashing here releases it, so threads can really hash in parallel.
+
+## Step 7: Documentation (complete)
+
+**What was done**
+
+- Rewrote `README.md` with a mermaid diagram, the auction rules in short, setup, tests, the local demo, Sepolia, gas, benchmarks, a results summary, links to every document and the known limitations.
+- Wrote `docs/VIVA-NOTES.md`, with a plain explanation of each part and short answers to likely viva questions.
+
+**How to verify**
+
+Clone the repository into a new folder and follow `README.md` from "Setup".
+
+Results of the run for this step: in a fresh clone of the `step-7-docs` branch, these all succeeded:
+- `npm ci`, creating the Python environment and installing its packages
+- `npm run compile`, `npm run test:contracts` (130 passed) and `npm run build:frontend`
+- `pytest` (27 passed)
+- `npm run gas`, which reproduced the same figures, and `bench.py --quick`
+
+The local node and web app were not started in the clone, because they were tested with MetaMask in Step 4 and on Sepolia in Step 5.
+
+**Open issues**
+
+- Regenerating `gas.md` in a Windows checkout shows it as modified, because git converts its line endings. Its content does not change.
+
+**New concepts**
+
+A *mermaid diagram* is drawn from plain text, so it stays up to date in the repository and renders on GitHub. A *fresh-clone check* runs the setup on a clean copy of the repository, which catches steps that only work on the developer's own machine.
+
+## CORE status
+
+CORE is complete. All contract tests pass, the gas comparison exists, a full auction has run through the web app both locally and on Sepolia, the engine passes its correctness test, experiments A to C have results, and the documentation is written. NEXT items start only if the team agrees.
