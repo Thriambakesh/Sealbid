@@ -14,6 +14,7 @@ This folder is everything you need to prepare for the SealBid viva, starting fro
 | 6 | [06-concurrency-engine.md](06-concurrency-engine.md) | How the engine works, a worked conflict, why it is correct, the experiments and what they showed | 2 hours |
 | 7 | [07-papers.md](07-papers.md) | The four reference papers: what each proposes, its experiments, and how SealBid compares | 3 hours |
 | 8 | [08-question-bank.md](08-question-bank.md) | More than 90 likely questions with short answers, grouped by topic | Ongoing |
+| 9 | [09-plain-english.md](09-plain-english.md) | The core ideas in simple terms with everyday comparisons, including where the chain is stored, how anyone verifies the winner, and what is and isn't decentralized | 1 hour, and again the night before |
 
 The other project documents are useful alongside these: [SECURITY.md](../SECURITY.md) (each property with its test), [DEMO.md](../DEMO.md) (the click-by-click demo), [RESULTS.md](../results/RESULTS.md) (concurrency results), [gas.md](../results/gas.md) and [sepolia.md](../results/sepolia.md) (gas figures), and [DECISIONS.md](../../DECISIONS.md) (every design decision).
 
@@ -21,7 +22,7 @@ The other project documents are useful alongside these: [SECURITY.md](../SECURIT
 
 | Day | Study | Then practise |
 |---|---|---|
-| 1 | 01 Foundations and 05 Concurrency foundations | Explain a hash, a signature, a transaction, a race condition and Amdahl's law to each other without notes |
+| 1 | 09 Plain English first, then 01 Foundations and 05 Concurrency foundations | Explain a hash, a signature, a transaction, a race condition and Amdahl's law to each other without notes |
 | 2 | 02 Design and 03 Smart contract | Trace one full auction on paper, including where every wei goes in each outcome |
 | 3 | 04 Web app and 06 Engine | Run the local demo once. Explain the worked conflict in 06 on a whiteboard. |
 | 4 | 07 Papers. Skim the real PDFs in `papers/` for the tables and figures named in 07. | Summarise each paper in two minutes and say how SealBid differs |
