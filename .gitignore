@@ -26,3 +26,6 @@ engine/.bench-quick/
 
 # Reference papers (copyrighted, not part of the submission)
 papers/
+
+# Shareable archives
+*.zip
