@@ -165,8 +165,7 @@ Add `--quick` to `bench.py` for a short check run that writes to `engine/.bench-
 |---|---|
 | [docs/SECURITY.md](docs/SECURITY.md) | Each security property, the mechanism that provides it and the test that demonstrates it |
 | [docs/DEMO.md](docs/DEMO.md) | Step-by-step demo with MetaMask |
-| [docs/VIVA-NOTES.md](docs/VIVA-NOTES.md) | Plain explanations of each part and likely viva questions |
-| [docs/STUDY-GUIDE.md](docs/STUDY-GUIDE.md) | Detailed walkthrough of the blockchain implementation and concurrency, with reading questions for each paper |
+| [docs/viva/00-start-here.md](docs/viva/00-start-here.md) | Viva preparation pack: blockchain and concurrency from scratch, the design, contract, web app, engine and papers, plus a question bank |
 | [docs/results/RESULTS.md](docs/results/RESULTS.md) | Concurrency findings and comparison with OptSmart and Conthereum |
 | [DECISIONS.md](DECISIONS.md) | Design decisions, approved rule changes and tool versions |
 | [PROGRESS.md](PROGRESS.md) | What each step did, how to verify it, and the concepts it introduced |

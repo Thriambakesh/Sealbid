@@ -233,3 +233,16 @@ A *mermaid diagram* is drawn from plain text, so it stays up to date in the repo
 ## CORE status
 
 CORE is complete. All contract tests pass, the gas comparison exists, a full auction has run through the web app both locally and on Sepolia, the engine passes its correctness test, experiments A to C have results, and the documentation is written. NEXT items start only if the team agrees.
+
+## Viva preparation pack
+
+`docs/viva/` replaces the earlier `docs/VIVA-NOTES.md` and `docs/STUDY-GUIDE.md`, whose content it includes. It has a start-here guide with a study plan and a numbers cheat sheet, followed by documents on:
+- blockchain foundations from scratch;
+- the SealBid design;
+- the smart contract;
+- the web app and networks;
+- concurrency foundations from scratch;
+- the concurrency engine;
+- the four reference papers.
+
+It ends with a question bank of 110 questions with answers. The paper summaries were checked against copies of the papers downloaded to `papers/`, which git ignores. The storage layout was checked by reading raw storage slots on Hardhat.

@@ -76,7 +76,7 @@ So speedup falls only slowly with the hot-auction share. Most hot-auction transa
 
 ## Comparison with the reference papers
 
-The figures below were checked against the papers. Full summaries are in `docs/STUDY-GUIDE.md`, Part 3.
+The figures below were checked against the papers. Full summaries are in `docs/viva/07-papers.md`.
 
 | | This engine | OptSmart (PDP 2019, arXiv 1809.01326) | Conthereum (BRAINS 2025, arXiv 2504.07280v3) |
 |---|---|---|---|
