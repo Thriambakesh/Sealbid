@@ -23,3 +23,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 engine/.bench-quick/
+
+# Reference papers (copyrighted, not part of the submission)
+papers/

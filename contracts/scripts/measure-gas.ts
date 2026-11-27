@@ -104,7 +104,9 @@ Compiler: solc 0.8.38, optimizer on with 200 runs, EVM target \`osaka\`.
 
 ## Comparison with the base paper
 
-The paper figures are the simple-deposit baseline reported by Chin, Emura, Sato and Omote. A negative difference means SealBid used less gas.
+The paper figures are the simple-deposit baseline in Table III of Chin, Emura, Sato and Omote (arXiv 2207.10823v2). A negative difference means SealBid used less gas.
+
+In that baseline, each bidder deposits at least their bid. SealBid uses a small fixed deposit instead, so the operations are equivalent but the deposit mechanisms differ.
 
 | SealBid operation | SealBid gas | Paper gas | Difference |
 |---|---:|---:|---:|

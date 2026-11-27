@@ -66,7 +66,17 @@ In general, more transactions touching the same data means more aborts and rerun
 At 16 threads aborts roughly doubled, from 8.9 to 15.8 per block. The contract logic is Python code that holds the GIL, so only the hashing runs truly in parallel. The laptop's processor also mixes faster and slower core types. Speedup peaked at 3.62 times with 8 threads, and fell to 3.07 at 16.
 
 **How do your results compare with OptSmart and Conthereum?**
-OptSmart reports an average miner speedup of about 3.6 times. Ours is 3.5 to 4.2 times with 8 threads, which is a similar size, although the setups differ. Conthereum reports near-linear gains on 8 cores by scheduling conflicting transactions apart before execution. Ours is further from linear, mainly because of Python's GIL and the pause between phases.
+- **OptSmart, PDP 2019:** average miner speedups of 3.6 times (BTO) and 3.7 times (MVTO), measured with C++ contracts on a 56-thread Xeon. Ours is 3.5 to 4.2 times with 8 threads, which is a similar size, although the setups differ.
+- **Conthereum:** plans a schedule from static conflict analysis and gas estimates, and computes its speedups from that plan. At 8 cores it reports 3.25 to 7.08 times in proposer mode and 2.72 to 4.73 times in attestor mode, depending on conflict. Its attestor range includes our figures.
+
+**What is the difference between the small-deposit and simple-deposit methods?**
+In the base paper, the simple-deposit method requires each bidder to deposit at least their bid. That guarantees the winner can pay, but the largest public deposit reveals an upper bound on the highest bid. A small deposit is taken from everyone, and can be lost for bad behaviour, but does not prove the bidder can pay. SealBid uses a small fixed deposit, so it hides the maximum bid but has no fund binding.
+
+**Where do the paper's 110,928 and 83,119 gas figures come from?**
+Table III of Chin et al., for commit and reveal under the simple-deposit method. The authors built that baseline by changing their own contract as little as possible. SealBid's first commit uses 51,161 gas and its reveals 78,736 to 106,184. The deposit mechanisms differ, so this compares equivalent operations, not identical designs.
+
+**Does your OCC executor provide opacity, like OptSmart?**
+No. A SealBid transaction can read a mix of old and new values before it aborts. The executor never commits such a transaction, because its read set fails validation. If the inconsistent values cause an error, `occ.py` treats it as a conflict and retries. OptSmart's STM provides opacity, so even aborting transactions see consistent values.
 
 **Why does the engine run in phases?**
 Commits must happen before reveals, reveals before finalize, and finalize before refunds. Running each phase in parallel and the phases in order keeps the block meaningful, like real auction deadlines.

@@ -76,14 +76,18 @@ So speedup falls only slowly with the hot-auction share. Most hot-auction transa
 
 ## Comparison with the reference papers
 
-| | This engine | OptSmart (PDP 2019) | Conthereum |
-|---|---|---|---|
-| Approach | Optimistic: run, validate reads, retry on conflict | Optimistic concurrent miner | Schedules transactions ahead of time, with no retries |
-| Reported result | 3.5 to 4.2 times serial with 8 threads, peaking at 4.83 in the pilot | About 3.6 times serial on average (miner) | Near-linear throughput gains on 8 cores, and better than optimistic methods under high conflict |
+The figures below were checked against the papers. Full summaries are in `docs/STUDY-GUIDE.md`, Part 3.
 
-- **OptSmart.** Our speedups are in the same range as OptSmart's reported average of about 3.6. The setups differ: different contracts, language, workloads and hardware. So this shows only that the result is of a similar size, not that the systems perform the same.
-- **Conthereum.** Conthereum reports near-linear gains on 8 cores, and this engine reaches only about 3.6 times with 8 threads. The likely reasons are the Python GIL around the contract logic, the barrier at the end of each phase, and retries. Conthereum's advantage under high conflict comes from scheduling conflicting transactions apart before execution. This engine also holds up at high conflict, but for a different reason: most transactions in a busy SealBid auction rarely write keys that others read.
-- **Limits of the comparison.** The figures for both papers are as summarized in the project brief. Their experiments were not rerun here.
+| | This engine | OptSmart (PDP 2019, arXiv 1809.01326) | Conthereum (BRAINS 2025, arXiv 2504.07280v3) |
+|---|---|---|---|
+| Approach | Optimistic: run, validate reads under one lock, retry on conflict | Optimistic STM miner (BTO, MVTO) plus a block graph for a concurrent validator | Pessimistic: static conflict analysis, then a schedule that never runs conflicting transactions together |
+| Contracts | SealBid in Python, about 1 ms of simulated work each | Simple Auction, Coin, Ballot and a mix, converted to C++ | Transaction sets built from features of real Ethereum transactions |
+| Machine | i7-14650HX laptop, 24 logical processors | 2-socket Xeon, 56 hardware threads | Laptop i5-1135G7, which the paper calls 8-core |
+| Main result | 3.5 to 4.2 times serial with 8 threads, measured | Average miner speedup of 3.6 times (BTO) and 3.7 times (MVTO), measured. The journal version reports 4.49 and 5.21 times. | At 8 cores, 3.25 to 7.08 times (proposer) and 2.72 to 4.73 times (attestor) as conflict falls from 45% to 15%, computed from the schedule |
+
+- **OptSmart.** Our speedups are about the same size as OptSmart's PDP 2019 miner averages, and the experiment design is similar: varying transactions and threads, averaged over 10 runs. OptSmart runs C++ on 56 hardware threads, while ours runs Python, where the GIL limits parallelism, on a laptop. OptSmart also produces a block graph so validators can re-execute without aborts, which this engine does not yet do.
+- **Conthereum.** Its "near-linear gains on 8 cores" hold mainly at low conflict in proposer mode. Its attestor speedups at 8 cores, between 2.72 and 4.73, are close to ours. Its speedups are calculated from the scheduler's plan using gas-based time estimates, while ours are measured. Neither runs inside a real EVM.
+- **Why SealBid suits the optimistic approach.** Conthereum's static analysis would treat every reveal in an auction as conflicting with every other, because each reads, and may write, the highest bid, so it would run them one after another. OCC lets most reveals proceed, because only reveals that take the lead actually write. This is why speedup in experiment C barely fell.
 
 ## What the results do and do not show
 
