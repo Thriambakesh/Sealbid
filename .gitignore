@@ -29,3 +29,6 @@ papers/
 
 # Shareable archives
 *.zip
+
+# Generated report, slides and script (large binaries)
+deliverables/
