@@ -1,0 +1,19 @@
+{
+  "command": "python bench.py",
+  "finished_utc": "2026-11-29T16:06:03+00:00",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "logical_processors": 24,
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "physical_cores": 16
+  },
+  "runs_per_point": 10,
+  "pilot_runs": 3,
+  "chosen_threads": 8,
+  "hashes_per_transaction": 26,
+  "reveal_work_factor": 1.5,
+  "milliseconds_per_hash": 0.03896,
+  "work_per_transaction_ms_target": 1.0,
+  "workload": "4 phases (commit, reveal, finalize, settle); hot auction = auction 1; 4 bidders per other auction; 10% invalid reveals"
+}

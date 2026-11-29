@@ -83,7 +83,7 @@ The figures below were checked against the papers. Full summaries are in `docs/v
 | Approach | Optimistic: run, validate reads under one lock, retry on conflict | Optimistic STM miner (BTO, MVTO) plus a block graph for a concurrent validator | Pessimistic: static conflict analysis, then a schedule that never runs conflicting transactions together |
 | Contracts | SealBid in Python, about 1 ms of simulated work each | Simple Auction, Coin, Ballot and a mix, converted to C++ | Transaction sets built from features of real Ethereum transactions |
 | Machine | i7-14650HX laptop, 24 logical processors | 2-socket Xeon, 56 hardware threads | Laptop i5-1135G7, which the paper calls 8-core |
-| Main result | 3.5 to 4.2 times serial with 8 threads, measured | Average miner speedup of 3.6 times (BTO) and 3.7 times (MVTO), measured. The journal version reports 4.49 and 5.21 times. | At 8 cores, 3.25 to 7.08 times (proposer) and 2.72 to 4.73 times (attestor) as conflict falls from 45% to 15%, computed from the schedule |
+| Main result | 2.6 to 4.2 times serial with 8 threads depending on block size, measured | Average miner speedup of 3.6 times (BTO) and 3.7 times (MVTO), measured. The journal version reports 4.49 and 5.21 times. | At 8 cores, 3.25 to 7.08 times (proposer) and 2.72 to 4.73 times (attestor) as conflict falls from 45% to 15%, computed from the schedule |
 
 - **OptSmart.** Our speedups are about the same size as OptSmart's PDP 2019 miner averages, and the experiment design is similar: varying transactions and threads, averaged over 10 runs. OptSmart runs C++ on 56 hardware threads, while ours runs Python, where the GIL limits parallelism, on a laptop. OptSmart also produces a block graph so validators can re-execute without aborts, which this engine does not yet do.
 - **Conthereum.** Its "near-linear gains on 8 cores" hold mainly at low conflict in proposer mode. Its attestor speedups at 8 cores, between 2.72 and 4.73, are close to ours. Its speedups are calculated from the scheduler's plan using gas-based time estimates, while ours are measured. Neither runs inside a real EVM.
@@ -91,6 +91,20 @@ The figures below were checked against the papers. Full summaries are in `docs/v
 
 ## What the results do and do not show
 
-- They show that, for SealBid's workload, OCC returns the same state as serial execution and runs about 3.5 to 4.2 times faster with 8 threads.
+- They show that, for SealBid's workload, OCC returns the same state as serial execution in commit order and runs about 2.6 to 4.2 times faster with 8 threads, depending on block size. This is validation on the tested blocks, not a proof for every execution.
 - They do not show a speedup on Ethereum. Ethereum clients, including those on Sepolia, execute transactions one at a time, and the engine runs outside the EVM with simulated work.
 - Absolute throughput depends on the simulated 1 ms of work per transaction. Serial throughput also varied between runs on this laptop: the pilot measured 805 serial transactions per second at 298 transactions, and experiment A measured 646 for the same block size later on. Speedup is the steadier measure because each run compares both executors on the same block, one straight after the other.
+
+## Re-run with the completeness check (2026-11-29)
+
+After review, `bench.py` and `run_occ` gained a check that every OCC run commits each transaction exactly once and has a result for each, and worker-thread errors are now raised in the main thread. The full benchmark was re-run with these checks into `docs/results/engine-recheck/`. Every run passed. The files in `docs/results/engine/` are the original 2026-11-25 run and are unchanged.
+
+The laptop was in a slower state for the re-run: calibration measured 0.0390 ms per hash instead of 0.0274 ms. The values were lower. Speedup was still almost flat across the hot-auction share and fell at 16 threads, but in this re-run 4 threads (2.62) slightly beat 8 (2.48):
+
+| | 2026-11-25 (`engine/`) | 2026-11-29 re-run (`engine-recheck/`) |
+|---|---:|---:|
+| Experiment A, 49 to 498 transactions | 2.60 to 4.18 | 1.93 to 3.15 |
+| Experiment B, 8 threads | 3.62 | 2.48 |
+| Experiment C, 10% to 90% share | 3.69 to 3.48 | 2.49 to 2.39 |
+
+So the absolute speedups depend on machine conditions, while the main findings held: speedup barely falls as more transactions target one auction, and 16 threads is slower than 8.

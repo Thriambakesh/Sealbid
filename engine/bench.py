@@ -25,7 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from sealbid_engine.occ import run_occ  # noqa: E402
+from sealbid_engine.occ import check_complete, run_occ  # noqa: E402
 from sealbid_engine.serial import run_serial  # noqa: E402
 from sealbid_engine.work import calibrate  # noqa: E402
 from sealbid_engine.workload import generate_block  # noqa: E402
@@ -51,6 +51,7 @@ def measure(experiment, n_tx, conflict, threads, rounds, runs, raw_rows):
         serial = run_serial(block, rounds)
         concurrent = run_occ(block, threads, rounds)
 
+        check_complete(block, concurrent)  # every transaction committed once, with a result
         replay = run_serial(block, order=concurrent.order)
         if replay.state.state_hash() != concurrent.state.state_hash() or replay.results != concurrent.results:
             raise RuntimeError(f"OCC result differs from its serial replay ({experiment}, run {run})")

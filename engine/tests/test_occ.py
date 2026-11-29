@@ -47,3 +47,34 @@ def test_some_transactions_revert_as_the_workload_intends():
     block = generate_block(200, 0.25, invalid_reveal_share=0.2, seed=5)
     errors = {result.error for result in run_serial(block).results.values() if not result.ok}
     assert errors == {"InvalidReveal", "NotRevealed"}
+
+
+def test_an_error_in_a_worker_thread_reaches_the_caller(monkeypatch):
+    # A genuine bug (raised while the transaction's reads are current) must
+    # not be swallowed by the worker thread.
+    import sealbid_engine.occ as occ
+
+    def broken(view, tx, work_rounds):
+        raise ValueError("bug in contract logic")
+
+    monkeypatch.setattr(occ, "execute", broken)
+    with pytest.raises(ValueError, match="bug in contract logic"):
+        run_occ(generate_block(40, 0.25, seed=0), 4)
+
+
+def test_an_incomplete_run_is_rejected():
+    from sealbid_engine.occ import check_complete
+
+    block = generate_block(40, 0.25, seed=0)
+    run = run_occ(block, 4)
+    check_complete(block, run)  # a real run passes
+
+    missing = run.order[-1]
+    run.order.remove(missing)
+    del run.results[missing]
+    # The serial replay of the shortened order would still match the run...
+    replay = run_serial(block, order=run.order)
+    assert replay.results == run.results
+    # ...so only the completeness check catches it.
+    with pytest.raises(RuntimeError, match="exactly once"):
+        check_complete(block, run)
