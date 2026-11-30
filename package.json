@@ -20,6 +20,7 @@
     "sepolia-report": "npm run sepolia-report --workspace contracts",
     "local:node":"npm run node --workspace contracts",
     "local:deploy": "npm run deploy:local --workspace contracts && npm run seed:local --workspace contracts",
+    "events:local": "npm run events:local --workspace contracts",
     "build:frontend": "npm run build --workspace frontend",
     "dev:frontend": "npm run dev --workspace frontend"
   }
